@@ -275,6 +275,54 @@ del{color:var(--extra);text-decoration:line-through}
 .rsp .field{margin-bottom:10px}
 .model{margin-top:10px;background:var(--gold-soft);border-radius:8px;padding:10px 12px;font-size:16px}
 .model span{display:block;font-size:13.5px;color:#55615f;margin-top:4px}
+.home-link[aria-current="true"]{color:var(--gold)}
+.mockcta{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;justify-content:space-between;background:var(--navy);color:var(--chalk);border-radius:12px;padding:20px 22px;margin:24px 0 6px}
+.mockcta div{flex:1 1 300px}
+.mockcta h3{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;color:var(--white);margin-bottom:4px}
+.mockcta p{font-size:15px;margin:0;color:var(--chalk)}
+.mockcta .btn{background:var(--gold);color:#1b1206}
+.mh{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1;color:var(--navy);margin-bottom:12px}
+.mock fieldset{border:0;margin:24px 0 0;min-width:0}
+.mock legend{font-weight:700;font-size:15px;margin-bottom:8px}
+.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mopts.two{grid-template-columns:repeat(2,1fr)}
+.mopt{display:flex;gap:10px;align-items:flex-start;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:13px 14px;cursor:pointer}
+.mopt:has(input:checked){border-color:var(--part);box-shadow:0 0 0 1px var(--part)}
+.mopt input{accent-color:var(--part);width:18px;height:18px;margin-top:3px;flex:none}
+.mopt b{display:block;font-size:15.5px}
+.mopt small,.mrec small{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.mrec{align-items:flex-start;margin-top:24px;font-size:15.5px}
+.mrec input{flex:none;margin-top:3px}
+.mock .actions{margin-top:20px}
+.mcount{font-size:14px;font-weight:700;color:var(--part)}
+.mtrack{margin-top:8px}
+.mstage{text-align:center;background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:34px 20px 26px;margin-top:20px}
+.mwho{font-size:14px;color:var(--muted)}
+.mstate{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.25;color:var(--navy);margin-top:4px}
+.mstate.go{color:var(--part)}
+.mclock{font-size:58px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;margin:12px 0 10px;color:var(--ink)}
+.mguide{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;max-width:340px;margin:0 auto}
+.mguide i{display:block;height:100%;width:0;background:var(--part)}
+.mtip{font-size:15px;color:var(--gold-ink);font-weight:600;min-height:1.6em;margin-top:8px}
+.mq{font-family:var(--serif);font-size:21px;line-height:1.45;margin-top:18px;text-align:center}
+.mask .mact,.ask .mact{justify-content:center}
+.mnote{font-size:14.5px;background:var(--gold-soft);border-radius:8px;padding:10px 14px;margin-top:16px}
+.ask .resetrow{text-align:center;margin-top:18px}
+.mrev{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin-top:16px}
+.mrev h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.3;margin:2px 0 10px}
+.mrev audio,.recbox audio{width:100%;margin:4px 0}
+.recnote{font-size:14.5px;color:var(--muted);margin:4px 0 8px}
+.mchecks{display:grid;gap:8px}
+.mchecks .check{font-size:15px;align-items:flex-start}.mchecks input{flex:none;margin-top:2px}
+.mrev .actions{margin-top:14px}
+a.dl{text-decoration:none;display:inline-block}
+.recbox{margin-top:18px;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;background:#f8f9fb}
+.recbox h5{font-size:16px;margin-bottom:4px}
+.panel .recbox .hint{margin-bottom:10px;font-size:15px}
+.recrow{display:flex;gap:14px;align-items:center}
+.rectime{font-variant-numeric:tabular-nums;font-size:20px;font-weight:600}
+.btn.live{background:var(--extra)}
+@media (max-width:900px){.mopts{grid-template-columns:1fr}.mh{font-size:32px}.mclock{font-size:50px}.mact .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -312,7 +360,8 @@ const PART_DESC = {
 };
 /* ===== RECORDINGS ===========================================================
    MP3 files live in the "audio" folder beside this page, named by script
-   number: audio/Script-01.mp3 ... audio/Script-86.mp3. Each script in BOOK has
+   number: audio/Script-01.mp3 ... audio/Script-86.mp3. The mock interview
+   uses audio/Mock-daniel.mp3 and audio/Mock-sarah.mp3. Each script in BOOK has
    "t": the start and end time of every sentence, so students can replay one
    sentence at a time and follow the highlighted text in sync.
    If a recording is missing, the lab falls back to the device's voices.
@@ -381,7 +430,7 @@ function renderNav(filter = "") {
   const f = filter.trim().toLowerCase();
   const cur = location.hash.startsWith("#script-") ? +location.hash.slice(8) : null;
   const curPart = cur ? (byNum(cur) || {}).part : null;
-  let html = `<button class="home-link" data-home>How the Interview Lab works</button>`, any = false;
+  let html = `<button class="home-link" data-home>How the Interview Lab works</button><button class="home-link" data-mock ${location.hash === "#mock" ? 'aria-current="true"' : ""}>🎙 Mock interview</button>`, any = false;
   BOOK.forEach(p => {
     const items = p.scripts.filter(s => !f || (s.title + " " + p.title + " " + fullText(s)).toLowerCase().includes(f));
     if (!items.length) return; any = true;
@@ -400,11 +449,11 @@ const ROUNDS = [
   ["Fix", "Play it again from the start and correct your transcription."],
   ["Compare", "Check your words against the script and see what you missed."],
   ["Study", "Read along with the recording and see why the answer works."],
-  ["Answer", "Echo the candidate, then prepare your own answer to the question."]
+  ["Answer", "Echo the candidate, then record your own answer to the question."]
 ];
 
 function renderHome() {
-  stopAll();
+  stopAll(); r6Off(); mockOff();
   delete document.body.dataset.part;
   $("#view").innerHTML = `<section>
     <div class="hero">
@@ -416,6 +465,7 @@ function renderHome() {
         <div class="turn S"><div class="who">Candidate</div><div class="say">I was the shift coordinator, so it was my job to figure out how. First, I looked at where we were losing time…</div></div>
       </div>
     </div>
+    <div class="mockcta"><div><h3>Ready to speak? Try a mock interview</h3><p>An interviewer asks you five or eight questions. Answer out loud, listen to yourself, and then compare with the model answers.</p></div><button class="btn big" data-mock>Start a mock interview</button></div>
     <h3 class="sec">The STAR method</h3>
     <p class="sub">A structure for any question that starts “Tell me about a time…” The proportions matter more than the letters. Keep the whole answer under two minutes.</p>
     <ol class="star">
@@ -466,7 +516,7 @@ const PREF = Object.assign({ rate: "0.9", pv: "", sv: "", arate: "1", gap: "1.4"
 const savePref = () => store.set("pref", PREF);
 
 function renderScript(n) {
-  stopAll();
+  stopAll(); r6Off(); mockOff();
   const i = ALL.findIndex(s => s.num === n);
   if (i < 0) return renderHome();
   const s = ALL[i];
@@ -714,9 +764,11 @@ function renderPanel(s) {
         : talk ? ["Write your own true answers to the interviewer's questions.", "Add one question you could ask back.", "Practise it out loud with a friend, or take the candidate's part with the recording."]
         : ["Choose one of your own stories. Situation and task in two sentences.", "Action: three or four steps, each starting with “I.”", "Result: a number, or a clear consequence.", "Say it out loud and time it. Aim for under two minutes."]).map(q => `<li>${q}</li>`).join("")}</ul>
       <div class="field"><label for="mineTxt">Notes for my answer (saved in this browser)</label><textarea id="mineTxt" class="short">${esc(store.get("mine:" + s.num, ""))}</textarea></div>
+      ${r6HTML()}
     </div><div class="respond"><h4>Respond</h4><p class="hint">Now it's your turn. Read the situation, say your answer out loud, and write it if you like. Then compare it with the model answer.</p>
       ${(s.R || []).map((r, i) => `<div class="rsp"><p class="rsit">${esc(r[0])}</p><p class="rq"><b>${esc(r[1])}:</b> “${esc(r[2])}”</p><div class="field"><label for="rsp${i}">Your answer (saved in this browser)</label><textarea id="rsp${i}" class="short" data-rsp="${i}">${esc(store.get(`rsp:${s.num}:${i}`, ""))}</textarea></div><button class="btn secondary" data-model="${i}">Show a model answer</button><p class="model" id="model${i}" hidden><b>Model answer:</b> ${esc(r[3])}<span>Your answer doesn't have to match. Any natural, polite reply that fits the situation is good.</span></p></div>`).join("")}
     </div>${nextRow(k)}`;
+  if (k === 5) r6Wire(s);
   if ($("#mineTxt")) $("#mineTxt").oninput = e => store.set("mine:" + s.num, e.target.value);
   P.querySelectorAll("[data-rsp]").forEach(t => t.oninput = e => store.set(`rsp:${ST.num}:${t.dataset.rsp}`, e.target.value));
   P.querySelectorAll("[data-model]").forEach(b => b.onclick = () => { const m = $("#model" + b.dataset.model); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show a model answer" : "Hide the model answer"; });
@@ -858,13 +910,236 @@ function resultText(s) {
   return lines.join("\n");
 }
 
+/* ---------- microphone (shared by the mock interview and Round 6) ----------
+   Recordings stay in this page's memory. Nothing is uploaded or saved. */
+const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const recType = () => ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+const openMic = () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+const micMessage = e => e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "The microphone is blocked. Allow it in your browser's settings for this site, then try again." : e && e.name === "NotFoundError" ? "No microphone was found on this device." : "The microphone didn't start. Close other apps that use it, then try again.";
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const closeMic = m => { if (m) m.getTracks().forEach(t => t.stop()); };
+function startRec(stream) {
+  const type = recType(), r = new MediaRecorder(stream, type ? { mimeType: type } : undefined), chunks = [], t0 = Date.now();
+  r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  r.start(1000);
+  return {
+    stop: () => new Promise(res => {
+      const secs = (Date.now() - t0) / 1000;
+      const fin = () => { const b = new Blob(chunks, { type: r.mimeType || type || "audio/webm" }); res(b.size ? { url: URL.createObjectURL(b), secs, ext: /mp4/.test(b.type) ? "m4a" : /ogg/.test(b.type) ? "ogg" : "webm" } : null); };
+      if (r.state === "inactive") fin(); else { r.onstop = fin; r.stop(); }
+    })
+  };
+}
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+
+/* ---------- Round 6: record your own answer ---------- */
+let R6 = null; // { stream, rec, timer }
+function r6Off() { if (!R6) return; clearInterval(R6.timer); if (R6.rec) R6.rec.stop().then(x => x && URL.revokeObjectURL(x.url)); closeMic(R6.stream); R6 = null; }
+function r6HTML() {
+  if (!canRec()) return "";
+  return `<div class="recbox" id="recbox"><h5>Record your answer</h5>
+    <p class="hint">Say your answer out loud, then listen to yourself. Did you say “I”? Did you finish with a result? Your recording stays on this device and isn't saved, so download it if you want to keep it.</p>
+    <div class="recrow"><button class="btn" id="recgo" type="button">Start recording</button><span class="rectime" id="rectime" role="timer">0:00</span></div>
+    <p class="status" id="recmsg" role="status"></p><div id="recout"></div></div>`;
+}
+function r6Show(s) {
+  const x = ST.take, o = $("#recout"); if (!o) return;
+  o.innerHTML = x ? `<audio controls src="${x.url}"></audio><p class="recnote">${esc(timeNote(x.secs, s.kind === "answer" ? "story" : "talk"))}</p><a class="btn secondary dl" href="${x.url}" download="interview-lab-${s.num}-${slug(s.title)}.${x.ext}">Download my recording</a>` : "";
+}
+function r6Wire(s) {
+  const go = $("#recgo"); if (!go) return; r6Show(s);
+  go.onclick = async () => {
+    if (R6 && R6.rec) {
+      const cur = R6; R6 = null; clearInterval(cur.timer); go.disabled = true;
+      const x = await cur.rec.stop(); closeMic(cur.stream);
+      if (!ST || ST.num !== s.num) { if (x) URL.revokeObjectURL(x.url); return; }
+      if (ST.take) URL.revokeObjectURL(ST.take.url);
+      ST.take = x; const g = $("#recgo"); if (g) { g.disabled = false; g.textContent = "Record it again"; g.classList.remove("live"); $("#recmsg").textContent = x ? "" : "Nothing was recorded. Try again."; r6Show(s); }
+      return;
+    }
+    if (R6) return;
+    stopAll(); const me = R6 = {}; $("#recmsg").textContent = "Starting the microphone…";
+    try { me.stream = await openMic(); } catch (e) { if (R6 === me) R6 = null; const m = $("#recmsg"); if (m) m.textContent = micMessage(e); return; }
+    if (R6 !== me) { closeMic(me.stream); return; }
+    me.rec = startRec(me.stream); const t0 = Date.now(); $("#recmsg").textContent = "Recording. Say your answer now."; go.textContent = "Stop recording"; go.classList.add("live"); $("#recout").innerHTML = "";
+    me.timer = setInterval(() => { const t = (Date.now() - t0) / 1000, e = $("#rectime"); if (e) e.textContent = clock(t); if (t >= 300) go.click(); }, 250);
+  };
+}
+
+/* ---------- mock interview ---------- */
+const MOCK = {"q": [[1, "open", "Let's start with an easy one. Tell me about yourself."], [4, "open", "Walk me through your career. Tell me why you made each move."], [16, "story", "Tell me about a time you had to deliver something on an impossible deadline."], [17, "story", "Describe a time you persuaded someone more senior to change their mind."], [18, "story", "Tell me about a time you improved something nobody asked you to improve."], [19, "story", "Describe a time you had to say no to a customer or a colleague."], [20, "story", "Tell me about a time you had to learn something difficult, fast."], [21, "story", "Describe a time you had to act on incomplete information."], [22, "story", "Tell me about the last time you delivered bad news."], [23, "story", "Describe a time you saw a problem before anyone else did."], [24, "story", "Tell me about a time everything was urgent. How did you choose?"], [25, "story", "Describe a time you had to fix something you didn't break."], [26, "story", "Tell me about working with someone you found difficult."], [27, "story", "Describe a risk you took at work. What happened?"], [30, "story", "Tell me about a time you saved the company money or time."], [84, "story", "Tell me about a time you worked well as part of a team."], [85, "story", "Tell me about a time you dealt with an upset customer."], [5, "tough", "I've read your resume. What's something I can't see on it?"], [8, "tough", "What was the hardest part of your last job that isn't obvious from the title?"], [13, "tough", "Of everything on your resume, what are you proudest of? And why that one?"], [32, "tough", "Tell me about a project that failed. What was your part in it?"], [34, "tough", "What's the hardest feedback you've received? What did you do with it?"], [35, "tough", "Tell me about a time you missed a deadline."], [37, "tough", "What would your last manager say you most need to work on?"], [61, "tough", "What are you working on improving right now?"], [2, "fit", "Why this role, specifically, rather than the other ones you could have applied for?"], [3, "fit", "What do you know about us?"], [9, "fit", "Why did you leave your last role?"], [64, "fit", "We've talked to a lot of good candidates. Why should we hire you?"], [65, "fit", "What would have to be true for you to still be here in three years?"], [83, "fit", "What would you say are your greatest strengths?"], [79, "quick", "If we made you an offer, when could you start?"], [80, "quick", "What are your salary expectations for this role?"], [81, "quick", "Are you legally authorized to work in Canada?"], [82, "fit", "Do you have any Canadian experience?"], [72, "end", "We're almost out of time. Do you have any questions for me?"]], "t": {"daniel": {"intro": [0.5, 5.67], "t0": [6.57, 7.63], "t1": [8.53, 10.45], "t2": [11.35, 13.34], "t3": [14.24, 16.34], "t4": [17.24, 18.22], "outro": [19.12, 24.02], "q1": [24.92, 28.26], "q4": [29.16, 32.77], "q16": [33.67, 38.35], "q17": [39.25, 44.03], "q18": [44.93, 49.51], "q19": [50.41, 54.35], "q20": [55.25, 58.68], "q21": [59.58, 62.88], "q22": [63.78, 66.87], "q23": [67.77, 71.48], "q24": [72.38, 76.62], "q25": [77.52, 80.65], "q26": [81.55, 84.6], "q27": [85.5, 88.62], "q30": [89.52, 93.31], "q84": [94.21, 97.38], "q85": [98.28, 101.3], "q5": [102.2, 105.57], "q8": [106.47, 111.12], "q13": [112.02, 116.82], "q32": [117.72, 121.33], "q34": [122.23, 126.12], "q35": [127.02, 129.34], "q37": [130.24, 133.52], "q61": [134.42, 136.75], "q2": [137.65, 142.18], "q3": [143.08, 144.38], "q9": [145.28, 147.07], "q64": [147.97, 151.74], "q65": [152.64, 155.8], "q83": [156.7, 158.92], "q79": [159.82, 162.39], "q80": [163.29, 166.08], "q81": [166.98, 169.59], "q82": [170.49, 172.69], "q72": [173.59, 177.03]}, "sarah": {"intro": [0.5, 5.42], "t0": [6.32, 7.37], "t1": [8.27, 9.97], "t2": [10.87, 12.73], "t3": [13.63, 15.53], "t4": [16.43, 17.33], "outro": [18.23, 22.64], "q1": [23.54, 26.49], "q4": [27.39, 30.56], "q16": [31.46, 35.38], "q17": [36.28, 40.55], "q18": [41.45, 45.41], "q19": [46.31, 49.77], "q20": [50.67, 53.88], "q21": [54.78, 57.95], "q22": [58.85, 61.35], "q23": [62.25, 65.36], "q24": [66.26, 69.96], "q25": [70.86, 73.56], "q26": [74.46, 76.8], "q27": [77.7, 80.51], "q30": [81.41, 84.7], "q84": [85.6, 88.54], "q85": [89.44, 92.26], "q5": [93.16, 96.15], "q8": [97.05, 101.13], "q13": [102.03, 106.18], "q32": [107.08, 110.26], "q34": [111.16, 114.5], "q35": [115.4, 117.41], "q37": [118.31, 121.05], "q61": [121.95, 123.89], "q2": [124.79, 128.86], "q3": [129.76, 131.0], "q9": [131.9, 133.41], "q64": [134.31, 137.86], "q65": [138.76, 141.48], "q83": [142.38, 144.2], "q79": [145.1, 147.36], "q80": [148.26, 150.66], "q81": [151.56, 153.76], "q82": [154.66, 156.66], "q72": [157.56, 160.64]}}, "v": "f67b176d"};
+const FOCUS = {
+  mixed: ["A bit of everything", "One story, one tough question, and one about the job."],
+  stories: ["“Tell me about a time…”", "Behavioural questions. Use the STAR method."],
+  basics: ["The basics", "Strengths, salary, start date, and why you."]
+};
+const PLANS = {
+  mixed: { 5: ["open", "story", "tough", "fit", "end"], 8: ["open", "story", "fit", "story", "tough", "story", "quick", "end"] },
+  stories: { 5: ["open", "story", "story", "story", "end"], 8: ["open", "story", "story", "tough", "story", "story", "story", "end"] },
+  basics: { 5: ["open", "fit", "quick", "fit", "end"], 8: ["open", "fit", "fit", "quick", "tough", "quick", "fit", "end"] }
+};
+let MK = null, MA = null;
+const mockPref = Object.assign({ who: "daniel", len: 5, focus: "mixed", rec: true }, store.get("mockpref", {}));
+function timeNote(s, g) {
+  const t = clock(s);
+  if (g === "talk") return `${t}. Listen back: did you sound calm and clear?`;
+  if (g === "quick" || g === "end") return s < 4 ? `${t}. That's very short. Try one full sentence and a detail.` : s <= 60 ? `${t}. A good length. Short and direct is best here.` : `${t}. A bit long for this question. Try to answer in under a minute.`;
+  return s < 30 ? `${t}. Quite short. Add what you did, step by step, and the result.` : s <= 120 ? `${t}. A good length.` : `${t}. Over two minutes. Shorten the beginning, and keep the action and the result.`;
+}
+function mockPick() {
+  const recent = new Set(store.get("mocklast", [])), used = new Set();
+  return PLANS[mockPref.focus][mockPref.len].map(g => {
+    const all = MOCK.q.filter(q => q[1] === g && !used.has(q[0])), fresh = all.filter(q => !recent.has(q[0]));
+    const from = g === "open" && Math.random() < .7 ? all.filter(q => q[0] === 1) : fresh.length ? fresh : all;
+    const q = from[Math.floor(Math.random() * from.length)]; used.add(q[0]); return { num: q[0], g: q[1], text: q[2] };
+  });
+}
+function mockOff() {
+  if (MA) { MA.pause(); MA.ontimeupdate = null; }
+  if (!MK) return;
+  MK.run++; clearInterval(MK.timer);
+  if (MK.rec) { MK.rec.stop().then(x => x && URL.revokeObjectURL(x.url)); MK.rec = null; }
+  closeMic(MK.stream); MK.stream = null;
+  if (MK.stage === "ask") { mockFree(); MK = null; }
+}
+function mockFree() { if (MK) MK.qs.forEach(q => q.take && URL.revokeObjectURL(q.take.url)); }
+function clip(from, to, url) {
+  const run = MK.run;
+  if (!MA) MA = new Audio();
+  if (MA.dataset.u !== url) { MA.src = url; MA.dataset.u = url; MA.preload = "auto"; }
+  MA.playbackRate = 1;
+  return new Promise((res, rej) => {
+    const go = () => {
+      if (!MK || run !== MK.run) return res(false);
+      MA.currentTime = from;
+      const tick = setInterval(() => { if (!MK || run !== MK.run) { clearInterval(tick); res(false); } else if (MA.currentTime >= to || MA.ended) { clearInterval(tick); MA.pause(); res(true); } }, 40);
+      MA.play().catch(e => { clearInterval(tick); rej(e); });
+    };
+    if (MA.readyState >= 1) go(); else { MA.addEventListener("loadedmetadata", go, { once: true }); MA.addEventListener("error", () => rej(new Error("load")), { once: true }); MA.load(); }
+  });
+}
+const line = key => { const t = MOCK.t[mockPref.who][key]; return clip(t[0], t[1] + .08, `${AUDIO_BASE}Mock-${mockPref.who}${AUDIO_EXT}?v=${MOCK.v}`); };
+
+function renderMock() {
+  stopAll(); r6Off(); ST = null; delete document.body.dataset.part;
+  if (MK && MK.stage === "review") return mockReview();
+  mockOff(); MK = null;
+  const opt = (name, val, title, sub) => `<label class="mopt"><input type="radio" name="${name}" value="${val}" ${String(mockPref[name]) === String(val) ? "checked" : ""}><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span></label>`;
+  $("#view").innerHTML = `<section class="mock">
+    <h2 class="mh">Mock interview</h2>
+    <p class="sub">The interviewer asks, and you answer out loud. You won't see the questions in advance, and the model answers stay hidden until the end, just like the day itself.</p>
+    <fieldset><legend>Interviewer</legend><div class="mopts two">${opt("who", "daniel", "Daniel")}${opt("who", "sarah", "Sarah")}</div></fieldset>
+    <fieldset><legend>Kind of questions</legend><div class="mopts">${Object.entries(FOCUS).map(([k, f]) => opt("focus", k, f[0], f[1])).join("")}</div></fieldset>
+    <fieldset><legend>Length</legend><div class="mopts two">${opt("len", 5, "Short", "5 questions, about 10 minutes")}${opt("len", 8, "Full", "8 questions, about 20 minutes")}</div></fieldset>
+    ${canRec() ? `<label class="check mrec"><input type="checkbox" id="mrec" ${mockPref.rec ? "checked" : ""}> <span>Record my answers so I can listen to them after. <small>Recordings stay on this device. Nothing is uploaded.</small></span></label>` : `<p class="hint">This browser can't record, but you can still practise out loud.</p>`}
+    <div class="actions"><button class="btn big" id="mgo">Start the interview</button></div>
+    <p class="status" id="mmsg" role="status"></p>
+    <div class="notice"><h3>Before you start</h3><p>Find a quiet place, sit up straight, and use headphones if you can. If you need a moment, say so out loud: “That's a good question. Let me think about that for a second.” It's a normal thing to say in a Canadian interview.</p></div>
+  </section>`;
+  document.querySelectorAll(".mock input[type=radio]").forEach(r => r.onchange = () => { mockPref[r.name] = r.name === "len" ? +r.value : r.value; store.set("mockpref", mockPref); });
+  if ($("#mrec")) $("#mrec").onchange = e => { mockPref.rec = e.target.checked; store.set("mockpref", mockPref); };
+  $("#mgo").onclick = () => mockStart(mockPick());
+  window.scrollTo(0, 0);
+}
+async function mockStart(qs) {
+  if (MA) MA.pause(); mockFree(); const me = MK = { stage: "ask", qs, i: 0, run: 0, stream: null, rec: null, note: "" };
+  store.set("mocklast", qs.map(q => q.num).filter(n => n !== 1 && n !== 72));
+  if (canRec() && mockPref.rec) {
+    const m = $("#mmsg"); if (m) m.textContent = "Starting the microphone…";
+    try { const st = await openMic(); if (MK !== me) return closeMic(st); me.stream = st; } catch (e) { if (MK !== me) return; me.note = micMessage(e) + " You can still practise without recording."; }
+  }
+  mockAsk(true);
+}
+function mockAsk(first) {
+  const q = MK.qs[MK.i], n = MK.qs.length, run = ++MK.run; MK.t0 = 0; clearInterval(MK.timer);
+  $("#view").innerHTML = `<section class="mock ask">
+    <p class="mcount">Question ${MK.i + 1} of ${n}</p><div class="track mtrack"><i style="width:${MK.i / n * 100}%"></i></div>
+    <div class="mstage"><p class="mwho">${mockPref.who === "daniel" ? "Daniel" : "Sarah"}, interviewer</p>
+      <p class="mstate" id="mstate" role="status">Listen…</p>
+      <p class="mclock" id="mclock" role="timer" aria-live="off">0:00</p>
+      <div class="mguide" id="mguide" hidden><i></i></div><p class="mtip" id="mtip"></p></div>
+    <p class="mq" id="mq" hidden>${esc(q.text)}</p>
+    <div class="actions mact"><button class="btn big" id="mnext" disabled>${MK.i + 1 < n ? "I've finished my answer" : "Finish the interview"}</button>
+      <button class="btn secondary" id="magain" disabled>Hear it again</button><button class="btn secondary" id="mshow">Show the words</button></div>
+    ${MK.note ? `<p class="mnote">${esc(MK.note)}</p>` : ""}
+    <p class="resetrow"><button class="linkbtn" id="mquit">Stop the interview</button></p></section>`;
+  $("#mshow").onclick = () => { const e = $("#mq"); e.hidden = !e.hidden; $("#mshow").textContent = e.hidden ? "Show the words" : "Hide the words"; };
+  $("#mquit").onclick = () => { if (!confirm("Stop this interview?")) return; if (MK && MK.qs.some(x => x.secs)) { mockFinish(); } else { mockOff(); MK = null; renderMock(); } };
+  $("#magain").onclick = () => mockHear([`q${q.num}`]);
+  $("#mnext").onclick = mockNext;
+  mockHear([first ? "intro" : `t${Math.floor(Math.random() * 5)}`, `q${q.num}`]);
+  window.scrollTo(0, 0);
+}
+async function mockHear(keys) {
+  const run = ++MK.run, q = MK.qs[MK.i]; clearInterval(MK.timer); MK.t0 = 0;
+  if (MK.rec) { const r = MK.rec; MK.rec = null; r.stop().then(x => x && URL.revokeObjectURL(x.url)); }
+  if (MK.stream) MK.stream.getTracks().forEach(t => t.enabled = false);
+  $("#mstate").textContent = "Listen…"; $("#mstate").className = "mstate"; $("#mclock").textContent = "0:00"; $("#mguide").hidden = true; $("#mtip").textContent = ""; $("#mnext").disabled = $("#magain").disabled = true;
+  try {
+    for (const k of keys) { if (!await line(k)) return; await wait(k[0] === "q" ? 150 : 450); if (!MK || run !== MK.run) return; }
+  } catch (e) {
+    if (!MK || run !== MK.run) return;
+    $("#magain").disabled = false; $("#magain").textContent = "Hear the question";
+    if (e.name === "NotAllowedError") { $("#mstate").textContent = "Press “Hear the question” to begin."; return; }
+    $("#mstate").textContent = "The recording didn't load. Read the question instead."; $("#mq").hidden = false; $("#mshow").textContent = "Hide the words";
+  }
+  $("#magain").textContent = "Hear it again"; $("#magain").disabled = $("#mnext").disabled = false;
+  if (MK.stream) { MK.stream.getTracks().forEach(t => t.enabled = true); try { MK.rec = startRec(MK.stream); } catch { MK.rec = null; MK.note = "The recording didn't start, but you can keep practising."; } }
+  MK.t0 = Date.now(); $("#mstate").textContent = MK.rec ? "Your turn. Recording…" : "Your turn. Answer out loud."; $("#mstate").className = "mstate go"; $("#mguide").hidden = false;
+  const max = q.g === "quick" || q.g === "end" ? 60 : 120, bar = $("#mguide i");
+  MK.timer = setInterval(() => {
+    const t = (Date.now() - MK.t0) / 1000, c = $("#mclock"); if (!c) return;
+    c.textContent = clock(t); bar.style.width = Math.min(100, t / max * 100) + "%";
+    $("#mtip").textContent = t > max ? "Time to finish. End with your result." : max === 120 && t > 90 ? "Start moving to your result." : "";
+    if (t >= 300) mockNext();
+  }, 250);
+}
+async function mockNext() {
+  const me = MK, q = me.qs[me.i]; if (!me.t0) return;
+  q.secs = (Date.now() - me.t0) / 1000; me.t0 = 0; clearInterval(me.timer); $("#mnext").disabled = $("#magain").disabled = true;
+  if (me.rec) { const r = me.rec; me.rec = null; q.take = await r.stop(); if (MK !== me) { if (q.take) URL.revokeObjectURL(q.take.url); return; } }
+  if (++me.i < me.qs.length) return mockAsk(false);
+  $("#mstate").textContent = "Listen…"; $("#mstate").className = "mstate"; me.run++;
+  if (me.stream) me.stream.getTracks().forEach(t => t.enabled = false);
+  try { if (!await line("outro")) return; } catch { }
+  if (MK === me) mockFinish();
+}
+function mockFinish() { MK.stage = "review"; mockOff(); store.set("mocks", store.get("mocks", 0) + 1); mockReview(); }
+const CHECKS = { story: ["I set the scene in one or two sentences.", "I said “I” when I described what I did.", "I finished with a result or a number."], open: ["I kept it about work.", "I gave one number or result.", "I finished with why I want this job."], quick: ["I answered the question in the first sentence.", "I sounded calm and polite."], end: ["I asked at least one real question.", "I asked about the job or the team, not only pay or holidays."], fit: ["I talked about what they need, not only what I want.", "I gave proof: a story, a result, or a number.", "I sounded positive."] };
+CHECKS.tough = ["I was honest and didn't blame anyone.", "I said “I” when I described my part.", "I said what I learned or changed."];
+function mockReview() {
+  const done = MK.qs.filter(q => q.secs), total = done.reduce((a, q) => a + q.secs, 0), anyTake = done.some(q => q.take);
+  $("#view").innerHTML = `<section class="mock review"><h2 class="mh">How did it go?</h2>
+    <p class="sub">You answered ${done.length} question${done.length === 1 ? "" : "s"} and spoke for ${clock(total)}. ${anyTake ? "Listen to each answer, tick what you did well, and then open the model answer." : "Tick what you did well, and then open the model answer."}</p>
+    ${anyTake ? `<p class="mnote">Your recordings disappear when you close or refresh this page. Download any you want to keep or share with your teacher.</p>` : ""}
+    ${done.map((q, i) => { const s = byNum(q.num), a = s.lines.find(l => l[0] === "S"); return `<article class="mrev"><p class="mcount">Question ${i + 1}</p><h3>${esc(q.text)}</h3>
+      ${q.take ? `<audio controls src="${q.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(q.secs, q.g))}</p>
+      <div class="mchecks">${CHECKS[q.g].map((c, j) => `<label class="check"><input type="checkbox" data-c="${i}:${j}" ${q.ok && q.ok[j] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>
+      <div class="actions"><button class="btn secondary" data-m="${i}" aria-expanded="false">Show the model answer</button>${q.take ? `<a class="btn secondary dl" href="${q.take.url}" download="mock-interview-${i + 1}-${slug(s.title)}.${q.take.ext}">Download my recording</a>` : ""}</div>
+      <div class="model" id="mm${i}" hidden><b>${esc(s.cand)}, ${esc(s.setting)}:</b> ${esc(a[1])}<div class="actions"><button class="btn" data-h="${i}">Hear it</button><button class="btn secondary" data-script="${q.num}">Study script ${q.num}</button></div></div></article>`; }).join("")}
+    <div class="actions mact"><button class="btn big" id="mnew">Try new questions</button><button class="btn secondary" id="msame">Same questions again</button><button class="btn secondary" id="mset">Change the settings</button></div></section>`;
+  document.querySelectorAll("[data-c]").forEach(c => c.onchange = () => { const [i, j] = c.dataset.c.split(":"), q = done[i]; (q.ok = q.ok || [])[j] = c.checked; });
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { const m = $("#mm" + b.dataset.m); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show the model answer" : "Hide the model answer"; b.setAttribute("aria-expanded", String(!m.hidden)); });
+  document.querySelectorAll("[data-h]").forEach(b => b.onclick = async () => {
+    const was = b.textContent === "Stop"; MK.run++; if (MA) MA.pause(); document.querySelectorAll("[data-h]").forEach(x => x.textContent = "Hear it"); if (was) return;
+    document.querySelectorAll(".mrev audio").forEach(a => a.pause());
+    const s = byNum(done[b.dataset.h].num), G = segsOf(s), t = s.lines.findIndex(l => l[0] === "S"), a = G.findIndex(g => g.turn === t), z = G.length - 1 - [...G].reverse().findIndex(g => g.turn === t);
+    b.textContent = "Stop"; try { if (await clip(s.t[a][0], s.t[z][1] + .08, audioUrl(s.num)) && b.isConnected) b.textContent = "Hear it"; } catch { b.textContent = "Hear it"; }
+  });
+  $("#mnew").onclick = () => mockStart(mockPick());
+  $("#msame").onclick = () => mockStart(MK.qs.map(q => ({ num: q.num, g: q.g, text: q.text })));
+  $("#mset").onclick = () => { mockOff(); mockFree(); MK = null; renderMock(); };
+  window.scrollTo(0, 0);
+}
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash;
-  if (h.startsWith("#script-")) renderScript(+h.slice(8)); else renderHome();
+  if (h.startsWith("#script-")) renderScript(+h.slice(8)); else if (h === "#mock") renderMock(); else renderHome();
   renderNav($("#q").value); closeMenu();
 }
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-mock]")) { location.hash = "#mock"; closeMenu(); return; }
   const b = e.target.closest("[data-script],[data-home]"); if (!b) return;
   location.hash = b.hasAttribute("data-home") ? "#home" : "#script-" + b.dataset.script;
 });
